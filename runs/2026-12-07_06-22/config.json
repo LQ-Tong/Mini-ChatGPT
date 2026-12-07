@@ -1,0 +1,21 @@
+{
+  "dataset": "tinystories",
+  "data": null,
+  "minutes": 45,
+  "batch_size": 64,
+  "block_size": 256,
+  "n_layer": 6,
+  "n_head": 6,
+  "n_embd": 384,
+  "dropout": 0.1,
+  "lr": 0.001,
+  "eval_iters": 50,
+  "data_dir": "data",
+  "out": "runs",
+  "resume": null,
+  "smoke": false,
+  "seed": 1337,
+  "max_iters": 20096,
+  "vocab_size": 67,
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

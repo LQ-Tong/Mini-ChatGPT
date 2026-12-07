@@ -1,0 +1,16 @@
+{
+  "dataset": "tinystories",
+  "n_chars": 22161827,
+  "vocab_size": 67,
+  "params": 10771584,
+  "n_layer": 6,
+  "n_head": 6,
+  "n_embd": 384,
+  "block_size": 256,
+  "iters": 20095,
+  "train_time": "2h12m27s",
+  "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "best_val_loss": 0.5294969213008881,
+  "best_iter": 19578,
+  "uniform_loss": 4.204692619390966
+}
