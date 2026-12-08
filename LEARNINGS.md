@@ -50,6 +50,41 @@ There are three roles, one for each code file:
 | `train.py` | **The teacher** | Gives the student practice and corrects the mistakes |
 | `generate.py` | **The student writing on their own** | Uses the trained brain to write new stories |
 
+### The whole picture
+
+How the stories go in, how the student learns, and how new stories come out:
+
+```mermaid
+flowchart TD
+    A["TinyStories<br/>22 MB of children's stories"] --> B["Letters become numbers<br/>(67 different characters)"]
+    B --> C{"Split the data"}
+    C -->|"first 90%"| D["Training set<br/>(homework)"]
+    C -->|"last 10%"| E["Validation set<br/>(surprise quizzes)"]
+
+    subgraph TRAIN["train.py: the teacher, about 20,000 rounds"]
+        F["Take a piece of a story,<br/>hide what comes next"] --> G["model.py: the brain guesses<br/>every next letter"]
+        G --> H["Loss: how surprised was it<br/>by the real answer?"]
+        H --> I["Nudge all 10.7 million<br/>numbers a little"]
+        I -->|"repeat"| F
+        I -.->|"every so often"| R["Quiz: val loss on<br/>unseen stories"]
+        R --> J{"Best score<br/>so far?"}
+        J -->|"yes"| K["Save best.pt"]
+    end
+
+    D --> F
+    E --> R
+
+    subgraph GEN["generate.py: writing on its own"]
+        L["Start: 'Once upon a time'"] --> M["Brain gives a chance<br/>to every next letter"]
+        M --> N["Temperature reshapes<br/>the spinning wheel"]
+        N --> O["Spin: pick one letter<br/>(weighted random)"]
+        O --> P["Add it to the text"]
+        P -->|"repeat, e.g. 500 times"| M
+    end
+
+    K -->|"load the trained brain"| M
+```
+
 ## 3. The brain (`model.py`)
 
 **Step 1: letters become numbers.** A computer can't read letters, so each letter gets a number, like `a` = 41 and `b` = 42. My stories use 67 different characters (letters, digits, punctuation, space, new line).
